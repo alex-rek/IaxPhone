@@ -1,26 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Новый логотип: трубка + Wi-Fi + звёздочка (IAX2) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-
-    <!-- Трубка -->
-    <group android:translateX="28" android:translateY="28" android:scaleX="2.1" android:scaleY="2.1">
-        <path android:fillColor="#FFFFFF"
-            android:pathData="M6.62,10.79c1.44,2.83 3.76,5.14 6.59,6.59l2.2,-2.2c0.27,-0.27 0.67,-0.36 1.02,-0.24 1.12,0.37 2.33,0.57 3.57,0.57 0.55,0 1,0.45 1,1V20c0,0.55 -0.45,1 -1,1 -9.39,0 -17,-7.61 -17,-17 0,-0.55 0.45,-1 1,-1h3.5c0.55,0 1,0.45 1,1 0,1.25 0.2,2.45 0.57,3.57 0.11,0.35 0.03,0.74 -0.25,1.02l-2.2,2.2z" />
-    </group>
-
-    <!-- Звёздочка -->
-    <group android:translateX="80" android:translateY="26" android:scaleX="1.5" android:scaleY="1.5">
-        <path
-            android:pathData="M0,-7 L0,7 M6.06,-3.5 L-6.06,3.5 M6.06,3.5 L-6.06,-3.5"
-            android:strokeColor="#FFFFFF"
-            android:strokeWidth="2.6"
-            android:strokeLineCap="round" />
-    </group>
-
-    <!-- Wi-Fi -->
-    <group android:translateX="16" android:translateY="68" android:scaleX="1.35" android:scaleY="1.35">
-        <path android:fillColor="#FFFFFF"
-            android:pathData="M1,9l2,2c4.97,-4.97 13.03,-4.97 18,0l2,-2C16.93,2.93 7.08,2.93 1,9z M5,13l2,2c2.76,-2.76 7.24,-2.76 10,0l2,-2C15.14,9.14 8.87,9.14 5,13z M9,17l3,3l3,-3C13.5,15.5 10.5,15.5 9,17z" />
-    </group>
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="512" android:viewportHeight="512">
+  <group android:scaleX="0.66" android:scaleY="0.66" android:pivotX="256" android:pivotY="256">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M104,95 C89,101 82,116 87,135 C106,212 169,285 245,326 C265,337 290,345 306,335 C323,324 340,305 338,292 C337,284 331,279 323,273 L288,248 L270,269 C263,277 256,277 246,272 C218,258 192,235 177,210 C171,200 171,193 178,186 L197,167 L163,105 C158,96 150,89 140,90 C125,90 114,92 104,95 Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="16" android:strokeLineCap="round" android:pathData="M369,74 L369,146 M337,93 L401,128 M337,128 L401,93"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="13" android:strokeLineCap="round" android:pathData="M124,333 C181,333 219,371 219,430 M124,356 C162,356 197,389 197,430 M124,380 C143,380 173,398 173,430"/>
+    <path android:fillColor="#FFFFFFFF" android:pathData="M121,421 A9,9 0,1 0,121.1,421 Z"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M250,421 L250,478 M275,478 L296,421 L317,478 M282,463 L310,463 M326,421 L368,478 M368,421 L326,478 M382,432 C385,418 418,416 422,432 C426,445 407,458 383,478 L424,478"/>
+  </group>
 </vector>
+
