@@ -3,11 +3,13 @@ package com.glaude.iaxphone
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
+import android.os.Process
 import android.provider.Settings
 import android.view.View
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -75,6 +77,8 @@ class GeneralActivity : AppCompatActivity() {
         b.autoUpdate.isChecked = Updater.autoCheckEnabled(this)
         b.autoUpdate.setOnCheckedChangeListener { _, on -> Updater.setAutoCheck(this, on) }
         b.checkUpdate.setOnClickListener { checkNow() }
+
+        b.exitApp.setOnClickListener { confirmExit() }
     }
 
     override fun onResume() {
@@ -96,6 +100,27 @@ class GeneralActivity : AppCompatActivity() {
     private fun open(intent: Intent) {
         try { startActivity(intent) } catch (_: Exception) {
             try { startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))) } catch (_: Exception) { }
+        }
+    }
+
+    /** Полный выход: подтверждение, затем отключение от сервера и завершение процесса. */
+    private fun confirmExit() {
+        AlertDialog.Builder(this)
+            .setTitle(R.string.exit_app_confirm_title)
+            .setMessage(R.string.exit_app_confirm_message)
+            .setPositiveButton(R.string.exit_app) { _, _ -> performExit() }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun performExit() {
+        // stopService (а не просто интент ACTION_STOP) снимает у сервиса флаг "запущен"
+        // синхронным вызовом в ActivityManager, иначе система сочтёт его аварийно
+        // завершённым процессом и перезапустит вместе со всем приложением.
+        stopService(Intent(this, SoftphoneService::class.java))
+        Phone.disconnect {
+            finishAffinity()
+            Process.killProcess(Process.myPid())
         }
     }
 

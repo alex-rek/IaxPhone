@@ -172,7 +172,7 @@ class SoftphoneService : Service(), Phone.Observer {
             else -> Phone.regDetail
         }
         val b = NotificationCompat.Builder(this, CH_STATUS)
-            .setSmallIcon(R.drawable.ic_call)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.app_name))
             .setContentText(text)
             .setOngoing(true)
@@ -189,7 +189,7 @@ class SoftphoneService : Service(), Phone.Observer {
 
     private fun incomingNotification(number: String, name: String?): Notification =
         NotificationCompat.Builder(this, CH_CALLS)
-            .setSmallIcon(R.drawable.ic_call)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(getString(R.string.incoming_call))
             .setContentText(if (name.isNullOrBlank()) number else "$name ($number)")
             .setCategory(NotificationCompat.CATEGORY_CALL)

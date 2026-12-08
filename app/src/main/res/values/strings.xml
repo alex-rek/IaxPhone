@@ -37,6 +37,12 @@
     <string name="fullscreen_off">Не разрешено — входящий придёт только уведомлением</string>
     <string name="fullscreen_on">Разрешено</string>
 
+    <!-- Выход -->
+    <string name="exit_app">Выход</string>
+    <string name="exit_app_hint">Полностью закрыть приложение: отключиться от сервера и остановить фоновую работу</string>
+    <string name="exit_app_confirm_title">Выйти из приложения?</string>
+    <string name="exit_app_confirm_message">Регистрация на сервере будет отключена, звонки приниматься не будут, пока вы не откроете приложение снова.</string>
+
     <!-- Обновления -->
     <string name="updates">Обновления</string>
     <string name="app_version">Версия %1$s</string>
