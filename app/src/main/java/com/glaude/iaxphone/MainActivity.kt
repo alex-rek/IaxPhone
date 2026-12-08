@@ -11,6 +11,7 @@ import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.os.PowerManager
+import android.os.Process
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.format.DateUtils
@@ -448,6 +449,34 @@ class MainActivity : AppCompatActivity(), Phone.Observer {
         s.rowLogs.title.setText(R.string.logs)
         s.rowLogs.summary.setText(R.string.logs_summary)
         s.rowLogs.root.setOnClickListener { startActivity(Intent(this, LogActivity::class.java)) }
+
+        s.rowExit.icon.setImageResource(R.drawable.ic_exit)
+        s.rowExit.icon.imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this, R.color.red))
+        s.rowExit.title.setText(R.string.exit_app)
+        s.rowExit.title.setTextColor(ContextCompat.getColor(this, R.color.red))
+        s.rowExit.chevron.visibility = View.GONE
+        s.rowExit.root.setOnClickListener { confirmExit() }
+    }
+
+    /** Полный выход: подтверждение, затем отключение от сервера и завершение процесса. */
+    private fun confirmExit() {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.exit_app_confirm_title)
+            .setMessage(R.string.exit_app_confirm_message)
+            .setPositiveButton(R.string.exit_app) { _, _ -> performExit() }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun performExit() {
+        // stopService (а не просто интент ACTION_STOP) снимает у сервиса флаг "запущен"
+        // синхронным вызовом в ActivityManager, иначе система сочтёт его аварийно
+        // завершённым процессом и перезапустит вместе со всем приложением.
+        stopService(Intent(this, SoftphoneService::class.java))
+        Phone.disconnect {
+            finishAffinity()
+            Process.killProcess(Process.myPid())
+        }
     }
 
     // ------------------------------------------------------------------ экран разговора
